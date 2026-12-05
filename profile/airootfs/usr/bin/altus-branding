@@ -1,0 +1,23 @@
+#!/bin/sh
+
+cat << 'EOF' > /etc/os-release
+NAME="AltusOS"
+PRETTY_NAME="AltusOS"
+ID=altus
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://github.com/Altus-Project-Community"
+LOGO=altus-logo
+EOF
+
+cat << 'EOF' > /etc/lsb-release
+DISTRIB_ID="AltusOS"
+DISTRIB_RELEASE="rolling"
+DISTRIB_DESCRIPTION="AltusOS"
+EOF
+
+cat << 'EOF' > /etc/issue
+AltusOS \r (\l)
+
+EOF

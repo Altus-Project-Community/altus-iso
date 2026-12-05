@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = filesystem
+Target = lsb-release
+
+[Action]
+Description = Regenerating Altus Branding...
+When = PostTransaction
+Exec = /usr/bin/altus-branding
