@@ -1,0 +1,26 @@
+Notification {
+    background: rgba(20, 25, 35, 0.96);
+    color: #e6edf3;
+    border: 1px solid #1793d1;
+    border-radius: 8px;
+    margin: 6px;
+}
+
+#appLabel {
+    color: #1793d1;
+    font-weight: bold;
+}
+
+#summaryLabel {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+#bodyLabel {
+    color: #c9d1d9;
+}
+
+#closeButton {
+    background: transparent;
+    border: none;
+}

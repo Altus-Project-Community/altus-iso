@@ -1,0 +1,10 @@
+<svg xmlns="http://w3.org" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="altusBlue" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#0b5ed7"/>
+      <stop offset="100%" stop-color="#043382"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="url(#altusBlue)" stroke="#021f54" stroke-width="3"/>
+  <path d="M27.5 16 H36.5 L47.5 47 H38.8 L36.7 40.5 H27.3 L25.2 47 H16.5 L27.5 16 Z M32 23.5 L29.2 33.5 H34.8 L32 23.5 Z" fill="#8be884" stroke="#1b5e20" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

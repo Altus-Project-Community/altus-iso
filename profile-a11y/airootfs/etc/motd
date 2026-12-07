@@ -1,0 +1,16 @@
+         ___    __ __              ____  _____
+       /   |  / // /___  _______ / __ \/ ___/
+     / /| | / // __/ / / / ___// / / /\__ \ 
+   / ___ |/ // /_/ /_/ (__  )/ /_/ /___/ / 
+ /_/  |_/_/ \__/\__,_/____/ \____//____/  
+
+ ALTUSOS ROOT ISO
+
+ 
+ Execute "nmtui" and then "altusinstall" to install AltusOS.
+
+ This live environment is not suitable for daily use, beacuse it's all mounted on RAM.
+
+ When this finishes installing, you'll have a new LXQt desktop ready for you!
+
+ Remember installing an AUR helper like "yay" or "paru" when install finishes.

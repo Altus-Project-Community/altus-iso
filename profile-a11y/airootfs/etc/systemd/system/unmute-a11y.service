@@ -1,0 +1,12 @@
+[Unit]
+Description=Unmute audio for accessibility speech
+Before=espeakup.service
+After=sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/amixer sset Master 85% unmute
+ExecStart=/usr/bin/amixer sset PCM 85% unmute
+
+[Install]
+WantedBy=multi-user.target
