@@ -1,0 +1,32 @@
+#panel {
+    background: #141923;
+    border: 1px solid #1793d1;
+    border-radius: 8px;
+}
+
+#commandEd {
+    background: #0d1117;
+    color: #ffffff;
+    border: 1px solid #263042;
+    border-radius: 5px;
+    padding: 6px 10px;
+    selection-background-color: #1793d1;
+}
+
+#commandList {
+    background: #141923;
+    color: #e6edf3;
+    border: none;
+    alternate-background-color: #181f2b;
+}
+
+#commandList::item:selected {
+    background: #1793d1;
+    color: #ffffff;
+}
+
+#closeButton, #actionButton {
+    background: transparent;
+    border: none;
+    padding: 4px;
+}

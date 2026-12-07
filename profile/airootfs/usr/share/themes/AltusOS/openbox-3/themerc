@@ -1,0 +1,87 @@
+# Geometría y márgenes
+border.width: 1
+padding.width: 6
+padding.height: 5
+window.handle.width: 0
+window.client.padding.width: 0
+window.client.padding.height: 0
+menu.overlap.x: -2
+menu.overlap.y: 0
+
+# Alineación y tipografía
+window.label.text.justify: Left
+menu.title.text.justify: Left
+
+# Bordes de ventana
+window.active.border.color: #0b5ed7
+window.inactive.border.color: #1f2736
+
+# Barra de título (Ventana Activa)
+window.active.title.bg: flat gradient vertical
+window.active.title.bg.color: #13213c
+window.active.title.bg.colorTo: #0e1624
+window.active.label.bg: parentrelative
+window.active.label.text.color: #ffffff
+
+# Barra de título (Ventana Inactiva)
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #0e121a
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #6c788c
+
+# Botones de ventana (Cerrar, Maximizar, Minimizar) - Activa
+window.active.button.unpressed.bg: parentrelative
+window.active.button.unpressed.image.color: #b8c2cc
+
+window.active.button.hover.bg: flat solid
+window.active.button.hover.bg.color: #0b5ed7
+window.active.button.hover.image.color: #ffffff
+
+window.active.button.pressed.bg: flat solid
+window.active.button.pressed.bg.color: #043382
+window.active.button.pressed.image.color: #8be884
+
+window.active.button.disabled.bg: parentrelative
+window.active.button.disabled.image.color: #3a4559
+
+window.active.button.toggled.unpressed.bg: parentrelative
+window.active.button.toggled.unpressed.image.color: #8be884
+
+# Botones de ventana - Inactiva
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.unpressed.image.color: #4b5568
+window.inactive.button.hover.bg: flat solid
+window.inactive.button.hover.bg.color: #1f2736
+window.inactive.button.hover.image.color: #ffffff
+window.inactive.button.disabled.bg: parentrelative
+window.inactive.button.disabled.image.color: #2a3242
+
+# Menú contextual (clic derecho en el escritorio)
+menu.border.width: 1
+menu.border.color: #0b5ed7
+menu.title.bg: flat solid
+menu.title.bg.color: #0b5ed7
+menu.title.text.color: #ffffff
+menu.items.bg: flat solid
+menu.items.bg.color: #121722
+menu.items.text.color: #e6edf3
+menu.items.disabled.text.color: #5c677d
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #0b5ed7
+menu.items.active.text.color: #ffffff
+menu.separator.color: #253045
+menu.separator.width: 1
+menu.separator.padding.width: 6
+menu.separator.padding.height: 3
+
+# OSD (Alt+Tab y cambio de escritorio)
+osd.border.width: 1
+osd.border.color: #0b5ed7
+osd.bg: flat solid
+osd.bg.color: #121722
+osd.label.bg: parentrelative
+osd.label.text.color: #ffffff
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #0b5ed7
+osd.unhilight.bg: flat solid
+osd.unhilight.bg.color: #1f2736
