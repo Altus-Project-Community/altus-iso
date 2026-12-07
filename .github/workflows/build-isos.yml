@@ -1,0 +1,84 @@
+name: Build AltusOS ISOs
+
+on:
+  schedule:
+    - cron: '0 16 * * 6'
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: 'Release type (stable or testing)'
+        required: true
+        default: 'stable'
+        type: choice
+        options:
+          - testing
+          - stable
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+
+    steps:
+      - name: Checkout altus-iso
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm archiso git rustup cargo base-devel sudo && rustup default stable
+
+      - name: Compile altusinstall (Normal and A11Y)
+        run: |
+          git clone https://github.com/Altus-Project-Community/altusinstall.git /tmp/altusinstall
+          cd /tmp/altusinstall
+
+          cargo build --release
+          cp target/release/altusinstall "$GITHUB_WORKSPACE/profile/airootfs/usr/bin/altusinstall"
+          chmod +x "$GITHUB_WORKSPACE/profile/airootfs/usr/bin/altusinstall"
+
+          cargo build --release --features a11y
+          cp target/release/altusinstall "$GITHUB_WORKSPACE/profile-a11y/airootfs/usr/bin/altusinstall"
+          chmod +x "$GITHUB_WORKSPACE/profile-a11y/airootfs/usr/bin/altusinstall"
+
+
+      - name: Compile Standard ISO and A11Y ISO
+        run: |
+          mkdir -p /tmp/out
+
+          mkarchiso -v -w /tmp/work-std -o /tmp/out ./profile
+          rm -rf /tmp/work-std
+
+          mkarchiso -v -w /tmp/work-a11y -o /tmp/out ./profile-a11y
+          rm -rf /tmp/work-a11y
+
+      - name: Prepare release tags
+        id: meta
+        run: |
+          DATE=$(date +%Y.%m.%d)
+          TYPE="${{ github.event.inputs.release_type || 'stable' }}"
+          if [ "$TYPE" = "stable" ]; then
+            echo "tag=weekly-$DATE" >> $GITHUB_OUTPUT
+            echo "name=AltusOS Weekly Stable ($DATE)" >> $GITHUB_OUTPUT
+            echo "prerelease=false" >> $GITHUB_OUTPUT
+          else
+            echo "tag=testing-$DATE-$GITHUB_RUN_NUMBER" >> $GITHUB_OUTPUT
+            echo "name=AltusOS Testing ($DATE #$GITHUB_RUN_NUMBER)" >> $GITHUB_OUTPUT
+            echo "prerelease=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Publish ISOs 
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.name }}
+          prerelease: ${{ steps.meta.outputs.prerelease }}
+          body: |
+            Automated build of **AltusOS** (`Standard` + `A11Y` editions).
+            - Includes latest `altusinstall` compiled from source.
+            - Both ISO checksums (SHA-256) are generated automatically by GitHub below.
+          files: /tmp/out/*.iso
