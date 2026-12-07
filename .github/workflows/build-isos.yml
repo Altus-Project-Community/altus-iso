@@ -26,11 +26,11 @@ jobs:
 
     steps:
       - name: Checkout altus-iso
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install dependencies
         run: |
-          pacman -Syu --noconfirm archiso git rustup cargo base-devel sudo && rustup default stable
+          pacman -Syu --noconfirm archiso git rustup cargo base-devel sudo && rustup default stable github-cli
 
       - name: Compile altusinstall (Normal and A11Y)
         run: |
@@ -71,14 +71,16 @@ jobs:
             echo "prerelease=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Publish ISOs 
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.meta.outputs.tag }}
-          name: ${{ steps.meta.outputs.name }}
-          prerelease: ${{ steps.meta.outputs.prerelease }}
-          body: |
-            Automated build of **AltusOS** (`Standard` + `A11Y` editions).
-            - Includes latest `altusinstall` compiled from source.
-            - Both ISO checksums (SHA-256) are generated automatically by GitHub below.
-          files: /tmp/out/*.iso
+      - name: Publicar en GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PRERELEASE_FLAG=""
+          if [ "${{ steps.meta.outputs.prerelease }}" = "true" ]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          gh release create "${{ steps.meta.outputs.tag }}" /tmp/out/*.iso \
+            --title "${{ steps.meta.outputs.name }}" \
+            --notes "Automated build of **AltusOS** (\`Standard\` + \`A11Y\` editions). Includes latest \`altusinstall\` compiled from source." \
+            $PRERELEASE_FLAG
