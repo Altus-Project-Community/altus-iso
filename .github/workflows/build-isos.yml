@@ -30,7 +30,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pacman -Syu --noconfirm archiso git rustup cargo base-devel sudo && rustup default stable github-cli
+          pacman -Syu --noconfirm archiso git rustup cargo base-devel sudo github-cli && rustup default stable
 
       - name: Enable NetworkManager and A11Y services in profiles
         run: |
