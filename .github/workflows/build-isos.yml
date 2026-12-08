@@ -32,6 +32,16 @@ jobs:
         run: |
           pacman -Syu --noconfirm archiso git rustup cargo base-devel sudo && rustup default stable github-cli
 
+      - name: Enable NetworkManager and A11Y services in profiles
+        run: |
+          mkdir -p profile/airootfs/etc/systemd/system/multi-user.target.wants
+          ln -sf /usr/lib/systemd/system/NetworkManager.service $GITHUB_WORKSPACE/profile/airootfs/etc/systemd/system/multi-user.target.wants/NetworkManager.service
+
+          mkdir -p profile-a11y/airootfs/etc/systemd/system/multi-user.target.wants
+          ln -sf /usr/lib/systemd/system/NetworkManager.service $GITHUB_WORKSPACE/profile-a11y/airootfs/etc/systemd/system/multi-user.target.wants/NetworkManager.service
+          ln -sf /usr/lib/systemd/system/espeakup.service $GITHUB_WORKSPACE/profile-a11y/airootfs/etc/systemd/system/multi-user.target.wants/espeakup.service
+
+
       - name: Compile altusinstall (Normal and A11Y)
         run: |
           git clone https://github.com/Altus-Project-Community/altusinstall.git /tmp/altusinstall
