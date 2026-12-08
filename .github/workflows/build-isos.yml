@@ -90,7 +90,7 @@ jobs:
             PRERELEASE_FLAG="--prerelease"
           fi
 
-          gh release create --repo ${{ github.repository }}"${{ steps.meta.outputs.tag }}" /tmp/out/*.iso \
+          gh release create --repo ${{ github.repository }} "${{ steps.meta.outputs.tag }}" /tmp/out/*.iso \
             --title "${{ steps.meta.outputs.name }}" \
             --notes "Automated build of **AltusOS** (\`Standard\` + \`A11Y\` editions). Includes latest \`altusinstall\` compiled from source." \
             $PRERELEASE_FLAG
